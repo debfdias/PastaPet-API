@@ -13,6 +13,7 @@ import reminderRoutes from "./routes/reminderRoutes";
 import symptomRoutes from "./routes/symptomRoutes";
 import weightRoutes from "./routes/weightRoutes";
 import reportRoutes from "./routes/reportRoutes";
+import collaboratorRoutes from "./routes/collaboratorRoutes";
 import { startReminderCron } from "./jobs/reminderCron";
 
 export const app = express();
@@ -46,6 +47,7 @@ app.use("/api/reminders", reminderRoutes);
 app.use("/api/symptoms", symptomRoutes);
 app.use("/api/weights", weightRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/collaborators", collaboratorRoutes);
 
 // Health check endpoint
 app.get("/health", (req, res) => {

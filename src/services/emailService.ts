@@ -3,6 +3,10 @@ import { Resend } from "resend";
 const resendApiKey = process.env.RESEND_API_KEY;
 const resendFrom =
   process.env.RESEND_FROM || "PastaPet <suporte@pastapet.com.br>";
+// Automated messages send from no-reply@ but reply to a real support inbox.
+const noReplyFrom =
+  process.env.RESEND_NO_REPLY_FROM || "PastaPet <no-reply@pastapet.com.br>";
+const supportEmail = "suporte@pastapet.com.br";
 
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
@@ -111,6 +115,61 @@ export const sendResetPasswordEmail = async (
     to: [to],
     subject: "Pasta Pet - Redefinir senha",
     html: buildResetPasswordHtml(resetLink, fullName),
+  });
+
+  if (error) {
+    throw error;
+  }
+};
+
+const buildCollaboratorInviteHtml = (
+  inviterName: string,
+  acceptLink: string
+) => `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f9fafb;padding:0;margin:0;">
+      <div style="background:#0adb6c;color:#034924;text-align:center;padding:16px 0;font-weight:700;font-size:18px;letter-spacing:0.4px;">
+        Pasta Pet
+      </div>
+      <div style="max-width:480px;margin:32px auto;background:#ffffff;padding:32px;border-radius:8px;text-align:center;">
+        <h2 style="color:#034924;font-size:24px;font-weight:600;margin:0 0 12px;">Você foi convidado! 🐾</h2>
+        <p style="color:#034924;font-size:14px;line-height:22px;margin:0 0 16px;">
+          <strong>${inviterName}</strong> convidou você para ajudar a cuidar dos pets no <strong>PastaPet</strong>.
+          Ao aceitar, você poderá ver e editar os pets, exames, tratamentos e tudo mais — com seu próprio login.
+        </p>
+        <a href="${acceptLink}" style="display:inline-block;background:#0adb6c;color:#034924;padding:12px 18px;border-radius:6px;text-align:center;text-decoration:none;font-weight:600;margin:24px 0;">
+          Aceitar convite
+        </a>
+        <p style="color:#034924;font-size:14px;line-height:22px;margin:0 0 16px;">
+          Se o botão não funcionar, copie e cole este link no seu navegador:
+        </p>
+        <a href="${acceptLink}" style="color:#2563eb;font-size:13px;word-break:break-all;">
+          ${acceptLink}
+        </a>
+        <hr style="border:1px solid #e5e7eb;margin:32px 0;" />
+        <p style="color:#6b7280;font-size:12px;line-height:18px;margin:0;">
+          Se você não esperava este convite, pode ignorar este e-mail.
+          <br />
+          Precisa de ajuda? <a href="mailto:${supportEmail}" style="color:#6b7280;text-decoration:underline;">${supportEmail}</a>
+        </p>
+      </div>
+    </div>
+  `;
+
+export const sendCollaboratorInviteEmail = async (
+  to: string,
+  inviterName: string,
+  acceptLink: string
+) => {
+  if (!resend) {
+    throw new Error("RESEND_API_KEY is not configured");
+  }
+
+  const { error } = await resend.emails.send({
+    from: noReplyFrom,
+    replyTo: supportEmail,
+    to: [to],
+    subject: "Pasta Pet - Você foi convidado para cuidar dos pets",
+    html: buildCollaboratorInviteHtml(inviterName, acceptLink),
   });
 
   if (error) {

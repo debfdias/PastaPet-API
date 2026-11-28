@@ -128,4 +128,48 @@ describe("Shared access (collaborators)", () => {
       .set("Authorization", `Bearer ${strangerToken}`);
     expect(res.status).toBe(404);
   });
+
+  it("owner can invite by email (creates a PENDING invitation)", async () => {
+    const res = await request(app)
+      .post("/api/collaborators")
+      .set("Authorization", `Bearer ${ownerToken}`)
+      .send({ email: strangerEmail });
+    expect(res.status).toBe(201);
+    expect(res.body).toHaveProperty("status", "PENDING");
+  });
+
+  it("owner cannot invite themselves", async () => {
+    const res = await request(app)
+      .post("/api/collaborators")
+      .set("Authorization", `Bearer ${ownerToken}`)
+      .send({ email: "owner@example.com" });
+    expect(res.status).toBe(400);
+  });
+
+  it("invitee sees, accepts, and then gains access", async () => {
+    const invite = await request(app)
+      .post("/api/collaborators")
+      .set("Authorization", `Bearer ${ownerToken}`)
+      .send({ email: strangerEmail });
+    const invitationId = invite.body.id;
+
+    const list = await request(app)
+      .get("/api/collaborators/invitations")
+      .set("Authorization", `Bearer ${strangerToken}`);
+    expect(
+      list.body.invitations.some((i: { id: string }) => i.id === invitationId)
+    ).toBe(true);
+
+    const accept = await request(app)
+      .post(`/api/collaborators/${invitationId}/accept`)
+      .set("Authorization", `Bearer ${strangerToken}`);
+    expect(accept.status).toBe(200);
+    expect(accept.body).toHaveProperty("status", "ACCEPTED");
+
+    // Access is granted only after accepting.
+    const pet = await request(app)
+      .get(`/api/pets/${petId}`)
+      .set("Authorization", `Bearer ${strangerToken}`);
+    expect(pet.status).toBe(200);
+  });
 });
