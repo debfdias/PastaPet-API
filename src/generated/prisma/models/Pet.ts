@@ -330,6 +330,7 @@ export type PetWhereInput = {
   symptoms?: Prisma.SymptomListRelationFilter
   weightEntries?: Prisma.WeightEntryListRelationFilter
   reportShares?: Prisma.ReportShareListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }
 
 export type PetOrderByWithRelationInput = {
@@ -361,6 +362,7 @@ export type PetOrderByWithRelationInput = {
   symptoms?: Prisma.SymptomOrderByRelationAggregateInput
   weightEntries?: Prisma.WeightEntryOrderByRelationAggregateInput
   reportShares?: Prisma.ReportShareOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
 }
 
 export type PetWhereUniqueInput = Prisma.AtLeast<{
@@ -395,6 +397,7 @@ export type PetWhereUniqueInput = Prisma.AtLeast<{
   symptoms?: Prisma.SymptomListRelationFilter
   weightEntries?: Prisma.WeightEntryListRelationFilter
   reportShares?: Prisma.ReportShareListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }, "id">
 
 export type PetOrderByWithAggregationInput = {
@@ -475,6 +478,7 @@ export type PetCreateInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateInput = {
@@ -505,6 +509,7 @@ export type PetUncheckedCreateInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetUpdateInput = {
@@ -535,6 +540,7 @@ export type PetUpdateInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateInput = {
@@ -565,6 +571,7 @@ export type PetUncheckedUpdateInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateManyInput = {
@@ -910,6 +917,22 @@ export type PetUpdateOneRequiredWithoutReportSharesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PetUpdateToOneWithWhereWithoutReportSharesInput, Prisma.PetUpdateWithoutReportSharesInput>, Prisma.PetUncheckedUpdateWithoutReportSharesInput>
 }
 
+export type PetCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.PetCreateWithoutAuditLogsInput, Prisma.PetUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.PetCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.PetWhereUniqueInput
+}
+
+export type PetUpdateOneWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.PetCreateWithoutAuditLogsInput, Prisma.PetUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.PetCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.PetUpsertWithoutAuditLogsInput
+  disconnect?: Prisma.PetWhereInput | boolean
+  delete?: Prisma.PetWhereInput | boolean
+  connect?: Prisma.PetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PetUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.PetUpdateWithoutAuditLogsInput>, Prisma.PetUncheckedUpdateWithoutAuditLogsInput>
+}
+
 export type PetCreateWithoutUserInput = {
   id?: string
   name: string
@@ -937,6 +960,7 @@ export type PetCreateWithoutUserInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutUserInput = {
@@ -966,6 +990,7 @@ export type PetUncheckedCreateWithoutUserInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutUserInput = {
@@ -1045,6 +1070,7 @@ export type PetCreateWithoutNotesInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutNotesInput = {
@@ -1074,6 +1100,7 @@ export type PetUncheckedCreateWithoutNotesInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutNotesInput = {
@@ -1119,6 +1146,7 @@ export type PetUpdateWithoutNotesInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutNotesInput = {
@@ -1148,6 +1176,7 @@ export type PetUncheckedUpdateWithoutNotesInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutEventsInput = {
@@ -1177,6 +1206,7 @@ export type PetCreateWithoutEventsInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutEventsInput = {
@@ -1206,6 +1236,7 @@ export type PetUncheckedCreateWithoutEventsInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutEventsInput = {
@@ -1251,6 +1282,7 @@ export type PetUpdateWithoutEventsInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutEventsInput = {
@@ -1280,6 +1312,7 @@ export type PetUncheckedUpdateWithoutEventsInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutVaccineRecordInput = {
@@ -1309,6 +1342,7 @@ export type PetCreateWithoutVaccineRecordInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutVaccineRecordInput = {
@@ -1338,6 +1372,7 @@ export type PetUncheckedCreateWithoutVaccineRecordInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutVaccineRecordInput = {
@@ -1383,6 +1418,7 @@ export type PetUpdateWithoutVaccineRecordInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutVaccineRecordInput = {
@@ -1412,6 +1448,7 @@ export type PetUncheckedUpdateWithoutVaccineRecordInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutExamInput = {
@@ -1441,6 +1478,7 @@ export type PetCreateWithoutExamInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutExamInput = {
@@ -1470,6 +1508,7 @@ export type PetUncheckedCreateWithoutExamInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutExamInput = {
@@ -1515,6 +1554,7 @@ export type PetUpdateWithoutExamInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutExamInput = {
@@ -1544,6 +1584,7 @@ export type PetUncheckedUpdateWithoutExamInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutTreatmentInput = {
@@ -1573,6 +1614,7 @@ export type PetCreateWithoutTreatmentInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutTreatmentInput = {
@@ -1602,6 +1644,7 @@ export type PetUncheckedCreateWithoutTreatmentInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutTreatmentInput = {
@@ -1647,6 +1690,7 @@ export type PetUpdateWithoutTreatmentInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutTreatmentInput = {
@@ -1676,6 +1720,7 @@ export type PetUncheckedUpdateWithoutTreatmentInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutRemindersInput = {
@@ -1705,6 +1750,7 @@ export type PetCreateWithoutRemindersInput = {
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutRemindersInput = {
@@ -1734,6 +1780,7 @@ export type PetUncheckedCreateWithoutRemindersInput = {
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutRemindersInput = {
@@ -1779,6 +1826,7 @@ export type PetUpdateWithoutRemindersInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutRemindersInput = {
@@ -1808,6 +1856,7 @@ export type PetUncheckedUpdateWithoutRemindersInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutSymptomsInput = {
@@ -1837,6 +1886,7 @@ export type PetCreateWithoutSymptomsInput = {
   reminders?: Prisma.ReminderCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutSymptomsInput = {
@@ -1866,6 +1916,7 @@ export type PetUncheckedCreateWithoutSymptomsInput = {
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutSymptomsInput = {
@@ -1911,6 +1962,7 @@ export type PetUpdateWithoutSymptomsInput = {
   reminders?: Prisma.ReminderUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutSymptomsInput = {
@@ -1940,6 +1992,7 @@ export type PetUncheckedUpdateWithoutSymptomsInput = {
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutWeightEntriesInput = {
@@ -1969,6 +2022,7 @@ export type PetCreateWithoutWeightEntriesInput = {
   reminders?: Prisma.ReminderCreateNestedManyWithoutPetInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutWeightEntriesInput = {
@@ -1998,6 +2052,7 @@ export type PetUncheckedCreateWithoutWeightEntriesInput = {
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutPetInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutWeightEntriesInput = {
@@ -2043,6 +2098,7 @@ export type PetUpdateWithoutWeightEntriesInput = {
   reminders?: Prisma.ReminderUpdateManyWithoutPetNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutWeightEntriesInput = {
@@ -2072,6 +2128,7 @@ export type PetUncheckedUpdateWithoutWeightEntriesInput = {
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutPetNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateWithoutReportSharesInput = {
@@ -2101,6 +2158,7 @@ export type PetCreateWithoutReportSharesInput = {
   reminders?: Prisma.ReminderCreateNestedManyWithoutPetInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutPetInput
 }
 
 export type PetUncheckedCreateWithoutReportSharesInput = {
@@ -2130,6 +2188,7 @@ export type PetUncheckedCreateWithoutReportSharesInput = {
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutPetInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutPetInput
 }
 
 export type PetCreateOrConnectWithoutReportSharesInput = {
@@ -2175,6 +2234,7 @@ export type PetUpdateWithoutReportSharesInput = {
   reminders?: Prisma.ReminderUpdateManyWithoutPetNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutReportSharesInput = {
@@ -2204,6 +2264,143 @@ export type PetUncheckedUpdateWithoutReportSharesInput = {
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutPetNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
+}
+
+export type PetCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  dob: Date | string
+  weight: number
+  type: $Enums.PetType
+  breed: string
+  gender: $Enums.PetGender
+  image?: string | null
+  active?: boolean
+  hasPetPlan?: boolean
+  petPlanName?: string | null
+  hasFuneraryPlan?: boolean
+  funeraryPlanStartDate?: Date | string | null
+  fivStatus?: $Enums.FivFelvStatus
+  felvStatus?: $Enums.FivFelvStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPetsInput
+  notes?: Prisma.NoteCreateNestedManyWithoutPetInput
+  events?: Prisma.EventCreateNestedManyWithoutPetInput
+  VaccineRecord?: Prisma.VaccineRecordCreateNestedManyWithoutPetInput
+  Exam?: Prisma.ExamCreateNestedManyWithoutPetInput
+  Treatment?: Prisma.TreatmentCreateNestedManyWithoutPetInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutPetInput
+  symptoms?: Prisma.SymptomCreateNestedManyWithoutPetInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutPetInput
+  reportShares?: Prisma.ReportShareCreateNestedManyWithoutPetInput
+}
+
+export type PetUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  dob: Date | string
+  weight: number
+  type: $Enums.PetType
+  breed: string
+  gender: $Enums.PetGender
+  image?: string | null
+  active?: boolean
+  hasPetPlan?: boolean
+  petPlanName?: string | null
+  hasFuneraryPlan?: boolean
+  funeraryPlanStartDate?: Date | string | null
+  fivStatus?: $Enums.FivFelvStatus
+  felvStatus?: $Enums.FivFelvStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId: string
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutPetInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  VaccineRecord?: Prisma.VaccineRecordUncheckedCreateNestedManyWithoutPetInput
+  Exam?: Prisma.ExamUncheckedCreateNestedManyWithoutPetInput
+  Treatment?: Prisma.TreatmentUncheckedCreateNestedManyWithoutPetInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutPetInput
+  symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutPetInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutPetInput
+  reportShares?: Prisma.ReportShareUncheckedCreateNestedManyWithoutPetInput
+}
+
+export type PetCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.PetWhereUniqueInput
+  create: Prisma.XOR<Prisma.PetCreateWithoutAuditLogsInput, Prisma.PetUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type PetUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.PetUpdateWithoutAuditLogsInput, Prisma.PetUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.PetCreateWithoutAuditLogsInput, Prisma.PetUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.PetWhereInput
+}
+
+export type PetUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.PetWhereInput
+  data: Prisma.XOR<Prisma.PetUpdateWithoutAuditLogsInput, Prisma.PetUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type PetUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  dob?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weight?: Prisma.FloatFieldUpdateOperationsInput | number
+  type?: Prisma.EnumPetTypeFieldUpdateOperationsInput | $Enums.PetType
+  breed?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.EnumPetGenderFieldUpdateOperationsInput | $Enums.PetGender
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasPetPlan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  petPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasFuneraryPlan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  funeraryPlanStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fivStatus?: Prisma.EnumFivFelvStatusFieldUpdateOperationsInput | $Enums.FivFelvStatus
+  felvStatus?: Prisma.EnumFivFelvStatusFieldUpdateOperationsInput | $Enums.FivFelvStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutPetNestedInput
+  events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  VaccineRecord?: Prisma.VaccineRecordUpdateManyWithoutPetNestedInput
+  Exam?: Prisma.ExamUpdateManyWithoutPetNestedInput
+  Treatment?: Prisma.TreatmentUpdateManyWithoutPetNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutPetNestedInput
+  symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
+  reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+}
+
+export type PetUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  dob?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weight?: Prisma.FloatFieldUpdateOperationsInput | number
+  type?: Prisma.EnumPetTypeFieldUpdateOperationsInput | $Enums.PetType
+  breed?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.EnumPetGenderFieldUpdateOperationsInput | $Enums.PetGender
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasPetPlan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  petPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasFuneraryPlan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  funeraryPlanStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fivStatus?: Prisma.EnumFivFelvStatusFieldUpdateOperationsInput | $Enums.FivFelvStatus
+  felvStatus?: Prisma.EnumFivFelvStatusFieldUpdateOperationsInput | $Enums.FivFelvStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutPetNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  VaccineRecord?: Prisma.VaccineRecordUncheckedUpdateManyWithoutPetNestedInput
+  Exam?: Prisma.ExamUncheckedUpdateManyWithoutPetNestedInput
+  Treatment?: Prisma.TreatmentUncheckedUpdateManyWithoutPetNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutPetNestedInput
+  symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
+  reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetCreateManyUserInput = {
@@ -2253,6 +2450,7 @@ export type PetUpdateWithoutUserInput = {
   symptoms?: Prisma.SymptomUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateWithoutUserInput = {
@@ -2282,6 +2480,7 @@ export type PetUncheckedUpdateWithoutUserInput = {
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutPetNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutPetNestedInput
   reportShares?: Prisma.ReportShareUncheckedUpdateManyWithoutPetNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutPetNestedInput
 }
 
 export type PetUncheckedUpdateManyWithoutUserInput = {
@@ -2319,6 +2518,7 @@ export type PetCountOutputType = {
   symptoms: number
   weightEntries: number
   reportShares: number
+  auditLogs: number
 }
 
 export type PetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2331,6 +2531,7 @@ export type PetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.In
   symptoms?: boolean | PetCountOutputTypeCountSymptomsArgs
   weightEntries?: boolean | PetCountOutputTypeCountWeightEntriesArgs
   reportShares?: boolean | PetCountOutputTypeCountReportSharesArgs
+  auditLogs?: boolean | PetCountOutputTypeCountAuditLogsArgs
 }
 
 /**
@@ -2406,6 +2607,13 @@ export type PetCountOutputTypeCountReportSharesArgs<ExtArgs extends runtime.Type
   where?: Prisma.ReportShareWhereInput
 }
 
+/**
+ * PetCountOutputType without action
+ */
+export type PetCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
 
 export type PetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2436,6 +2644,7 @@ export type PetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   symptoms?: boolean | Prisma.Pet$symptomsArgs<ExtArgs>
   weightEntries?: boolean | Prisma.Pet$weightEntriesArgs<ExtArgs>
   reportShares?: boolean | Prisma.Pet$reportSharesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Pet$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.PetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pet"]>
 
@@ -2516,6 +2725,7 @@ export type PetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   symptoms?: boolean | Prisma.Pet$symptomsArgs<ExtArgs>
   weightEntries?: boolean | Prisma.Pet$weightEntriesArgs<ExtArgs>
   reportShares?: boolean | Prisma.Pet$reportSharesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Pet$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.PetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2538,6 +2748,7 @@ export type $PetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     symptoms: Prisma.$SymptomPayload<ExtArgs>[]
     weightEntries: Prisma.$WeightEntryPayload<ExtArgs>[]
     reportShares: Prisma.$ReportSharePayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2962,6 +3173,7 @@ export interface Prisma__PetClient<T, Null = never, ExtArgs extends runtime.Type
   symptoms<T extends Prisma.Pet$symptomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$symptomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   weightEntries<T extends Prisma.Pet$weightEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$weightEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WeightEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reportShares<T extends Prisma.Pet$reportSharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$reportSharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.Pet$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3623,6 +3835,30 @@ export type Pet$reportSharesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ReportShareScalarFieldEnum | Prisma.ReportShareScalarFieldEnum[]
+}
+
+/**
+ * Pet.auditLogs
+ */
+export type Pet$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
 }
 
 /**

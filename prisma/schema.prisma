@@ -25,6 +25,9 @@ model User {
   events                    Event[]
   reminders                 Reminder[]
   symptoms                  Symptom[]
+  collaboratorsOwned        Collaborator[] @relation("OwnerCollaborators")
+  collaborations            Collaborator[] @relation("MemberCollaborations")
+  auditLogs                 AuditLog[]
 }
 
 model Pet {
@@ -56,6 +59,7 @@ model Pet {
   symptoms              Symptom[]
   weightEntries         WeightEntry[]
   reportShares          ReportShare[]
+  auditLogs             AuditLog[]
 }
 
 enum PetType {
@@ -282,4 +286,55 @@ model ReportShare {
 
   @@index([petId])
   @@index([token])
+}
+
+enum CollaboratorStatus {
+  PENDING
+  ACCEPTED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  INVITE
+  REVOKE
+  ACCEPT
+}
+
+// A collaborator has full edit access to every pet owned by `owner`.
+// Invited by email; `member` is linked once the invitee accepts.
+model Collaborator {
+  id           String             @id @default(uuid())
+  owner        User               @relation("OwnerCollaborators", fields: [ownerId], references: [id])
+  ownerId      String
+  invitedEmail String
+  member       User?              @relation("MemberCollaborations", fields: [memberId], references: [id])
+  memberId     String?
+  status       CollaboratorStatus @default(PENDING)
+  createdAt    DateTime           @default(now())
+  acceptedAt   DateTime?
+
+  @@unique([ownerId, invitedEmail])
+  @@index([ownerId])
+  @@index([memberId])
+  @@index([invitedEmail])
+}
+
+// Immutable record of who did what, when, for auditing shared accounts.
+model AuditLog {
+  id         String      @id @default(uuid())
+  actor      User        @relation(fields: [actorId], references: [id])
+  actorId    String
+  action     AuditAction
+  entityType String
+  entityId   String?
+  pet        Pet?        @relation(fields: [petId], references: [id])
+  petId      String?
+  summary    String
+  createdAt  DateTime    @default(now())
+
+  @@index([petId])
+  @@index([actorId])
+  @@index([createdAt])
 }

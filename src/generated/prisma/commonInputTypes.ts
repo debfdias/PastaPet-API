@@ -304,6 +304,40 @@ export type EnumSymptomTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumSymptomTypeFilter<$PrismaModel>
 }
 
+export type EnumCollaboratorStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaboratorStatus | Prisma.EnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel> | $Enums.CollaboratorStatus
+}
+
+export type EnumCollaboratorStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaboratorStatus | Prisma.EnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaboratorStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollaboratorStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel>
+}
+
+export type EnumAuditActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.AuditAction | Prisma.EnumAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
+}
+
+export type EnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AuditAction | Prisma.EnumAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAuditActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAuditActionFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -605,6 +639,40 @@ export type NestedEnumSymptomTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSymptomTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSymptomTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCollaboratorStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaboratorStatus | Prisma.EnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel> | $Enums.CollaboratorStatus
+}
+
+export type NestedEnumCollaboratorStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaboratorStatus | Prisma.EnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaboratorStatus[] | Prisma.ListEnumCollaboratorStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaboratorStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollaboratorStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollaboratorStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumAuditActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.AuditAction | Prisma.EnumAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
+}
+
+export type NestedEnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AuditAction | Prisma.EnumAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAuditActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAuditActionFilter<$PrismaModel>
 }
 
 

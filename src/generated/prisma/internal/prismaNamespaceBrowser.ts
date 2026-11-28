@@ -63,7 +63,9 @@ export const ModelName = {
   Reminder: 'Reminder',
   Symptom: 'Symptom',
   WeightEntry: 'WeightEntry',
-  ReportShare: 'ReportShare'
+  ReportShare: 'ReportShare',
+  Collaborator: 'Collaborator',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -290,6 +292,33 @@ export const ReportShareScalarFieldEnum = {
 } as const
 
 export type ReportShareScalarFieldEnum = (typeof ReportShareScalarFieldEnum)[keyof typeof ReportShareScalarFieldEnum]
+
+
+export const CollaboratorScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  invitedEmail: 'invitedEmail',
+  memberId: 'memberId',
+  status: 'status',
+  createdAt: 'createdAt',
+  acceptedAt: 'acceptedAt'
+} as const
+
+export type CollaboratorScalarFieldEnum = (typeof CollaboratorScalarFieldEnum)[keyof typeof CollaboratorScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  petId: 'petId',
+  summary: 'summary',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const SortOrder = {
