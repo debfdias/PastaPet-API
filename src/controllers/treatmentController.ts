@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 import {
   createTreatmentReminders,
   createMedicationReminders,
@@ -26,12 +27,7 @@ export const createTreatment = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -138,12 +134,7 @@ export const getTreatmentsByPet = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -216,7 +207,7 @@ export const getActiveTreatments = async (req: AuthRequest, res: Response) => {
 
     const treatments = await prisma.treatment.findMany({
       where: {
-        pet: { userId, active: true },
+        pet: { userId: { in: await accessibleOwnerIds(userId) }, active: true },
         OR: [{ endDate: null }, { endDate: { gte: now } }],
       },
       include: {
@@ -278,7 +269,7 @@ export const getTreatmentById = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
       include: {
@@ -312,7 +303,7 @@ export const updateTreatment = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -370,7 +361,7 @@ export const deleteTreatment = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });

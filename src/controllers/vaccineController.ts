@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { createVaccineBoosterReminder } from "../utils/reminderHelpers";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 
 
 export const createVaccineRecord = async (req: AuthRequest, res: Response) => {
@@ -24,12 +25,7 @@ export const createVaccineRecord = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -85,12 +81,7 @@ export const getVaccineRecordsByPet = async (
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -156,7 +147,7 @@ export const getVaccineRecordById = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
       include: {
@@ -197,7 +188,7 @@ export const updateVaccineRecord = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -271,7 +262,7 @@ export const deleteVaccineRecord = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });

@@ -2,6 +2,7 @@ import { Router, Request } from "express";
 import { prisma } from "../lib/prisma";
 import { NoteSeverity } from "../generated/prisma/client";
 import { authenticateToken } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 
 interface AuthenticatedRequest extends Request {
   user?: {
@@ -22,12 +23,7 @@ router.post("/", authenticateToken, async (req: AuthenticatedRequest, res) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -65,12 +61,7 @@ router.get(
       }
 
       // Verify that the pet belongs to the user
-      const pet = await prisma.pet.findFirst({
-        where: {
-          id: petId,
-          userId,
-        },
-      });
+      const pet = await getAccessiblePet(userId, petId);
 
       if (!pet) {
         return res
@@ -110,9 +101,7 @@ router.get(
       const note = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 
@@ -145,9 +134,7 @@ router.put(
       const existingNote = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 
@@ -188,9 +175,7 @@ router.delete(
       const existingNote = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 

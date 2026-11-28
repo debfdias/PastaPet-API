@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 
 
 export const createExam = async (req: AuthRequest, res: Response) => {
@@ -21,12 +22,7 @@ export const createExam = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -63,12 +59,7 @@ export const getExamsByPet = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -131,7 +122,7 @@ export const getExamById = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -162,7 +153,7 @@ export const updateExam = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -203,7 +194,7 @@ export const deleteExam = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });

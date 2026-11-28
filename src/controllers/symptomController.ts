@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 
 const SYMPTOM_TYPES = [
   "VOMITING",
@@ -29,7 +30,7 @@ export const createSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -63,7 +64,7 @@ export const getSymptomsByPet = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -110,7 +111,7 @@ export const updateSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     const existing = await prisma.symptom.findFirst({
-      where: { id, pet: { userId } },
+      where: { id, pet: { userId: { in: await accessibleOwnerIds(userId) } } },
     });
     if (!existing) {
       return res.status(404).json({ message: "Symptom not found" });
@@ -145,7 +146,7 @@ export const deleteSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     const existing = await prisma.symptom.findFirst({
-      where: { id, pet: { userId } },
+      where: { id, pet: { userId: { in: await accessibleOwnerIds(userId) } } },
     });
     if (!existing) {
       return res.status(404).json({ message: "Symptom not found" });

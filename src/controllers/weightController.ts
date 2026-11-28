@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
 
 export const createWeightEntry = async (req: AuthRequest, res: Response) => {
   try {
@@ -17,7 +18,7 @@ export const createWeightEntry = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -54,7 +55,7 @@ export const getWeightsByPet = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -82,7 +83,7 @@ export const deleteWeightEntry = async (req: AuthRequest, res: Response) => {
     }
 
     const existing = await prisma.weightEntry.findFirst({
-      where: { id, pet: { userId } },
+      where: { id, pet: { userId: { in: await accessibleOwnerIds(userId) } } },
     });
     if (!existing) {
       return res.status(404).json({ message: "Weight entry not found" });
