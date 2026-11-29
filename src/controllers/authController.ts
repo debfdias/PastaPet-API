@@ -50,30 +50,26 @@ export const login = async (req: Request, res: Response) => {
 };
 
 export const verifyEmail = async (req: Request, res: Response) => {
+  // The link is opened in a browser, so redirect to a friendly page on the
+  // web app (with a status) instead of returning raw JSON.
+  const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3001";
+  const redirect = (status: string) =>
+    res.redirect(`${frontendUrl}/login?verified=${status}`);
+
   try {
     const token = req.query.token as string | undefined;
-
-    if (!token) {
-      return res
-        .status(400)
-        .json({ message: "Verification token is required" });
-    }
+    if (!token) return redirect("invalid");
 
     const user = await prisma.user.findUnique({
       where: { verificationToken: token },
     });
-
-    if (!user) {
-      return res.status(400).json({ message: "Invalid verification token" });
-    }
+    if (!user) return redirect("invalid");
 
     if (
       user.verificationTokenExpires &&
       user.verificationTokenExpires.getTime() < Date.now()
     ) {
-      return res
-        .status(400)
-        .json({ message: "Verification token has expired" });
+      return redirect("expired");
     }
 
     await prisma.user.update({
@@ -85,9 +81,9 @@ export const verifyEmail = async (req: Request, res: Response) => {
       },
     });
 
-    res.json({ message: "Email verified successfully" });
-  } catch (error) {
-    res.status(500).json({ message: "Error verifying email" });
+    return redirect("1");
+  } catch {
+    return redirect("error");
   }
 };
 
