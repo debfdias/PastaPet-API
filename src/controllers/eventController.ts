@@ -1,6 +1,8 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createEvent = async (req: AuthRequest, res: Response) => {
@@ -13,12 +15,7 @@ export const createEvent = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -36,6 +33,14 @@ export const createEvent = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Event",
+      entityId: event.id,
+      petId: event.petId,
+      summary: event.title,
+    });
     res.status(201).json(event);
   } catch (error) {
     res.status(500).json({ message: "Error creating event" });
@@ -52,12 +57,7 @@ export const getEventsByPet = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -123,14 +123,14 @@ export const getAllEvents = async (req: AuthRequest, res: Response) => {
     // Get total count for pagination metadata
     const totalCount = await prisma.event.count({
       where: {
-        userId,
+        pet: { userId: { in: await accessibleOwnerIds(userId) } },
       },
     });
 
     // Fetch paginated events
     const events = await prisma.event.findMany({
       where: {
-        userId,
+        pet: { userId: { in: await accessibleOwnerIds(userId) } },
       },
       include: {
         pet: true,
@@ -172,7 +172,7 @@ export const getEventById = async (req: AuthRequest, res: Response) => {
     const event = await prisma.event.findFirst({
       where: {
         id,
-        userId,
+        pet: { userId: { in: await accessibleOwnerIds(userId) } },
       },
     });
 
@@ -200,7 +200,7 @@ export const updateEvent = async (req: AuthRequest, res: Response) => {
     const existingEvent = await prisma.event.findFirst({
       where: {
         id,
-        userId,
+        pet: { userId: { in: await accessibleOwnerIds(userId) } },
       },
     });
 
@@ -216,6 +216,14 @@ export const updateEvent = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Event",
+      entityId: updatedEvent.id,
+      petId: updatedEvent.petId,
+      summary: updatedEvent.title,
+    });
     res.json(updatedEvent);
   } catch (error) {
     res.status(500).json({ message: "Error updating event" });

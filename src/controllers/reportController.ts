@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { randomBytes } from "crypto";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { getAccessiblePet } from "../lib/access";
 
 /**
  * Aggregates the full health record for a single pet. Deliberately omits
@@ -93,7 +94,7 @@ export const getPetReport = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -118,7 +119,7 @@ export const getShare = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -146,7 +147,7 @@ export const createShare = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -184,7 +185,7 @@ export const revokeShare = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)

@@ -2,6 +2,8 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { createVaccineBoosterReminder } from "../utils/reminderHelpers";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createVaccineRecord = async (req: AuthRequest, res: Response) => {
@@ -24,12 +26,7 @@ export const createVaccineRecord = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -65,6 +62,14 @@ export const createVaccineRecord = async (req: AuthRequest, res: Response) => {
       );
     }
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "VaccineRecord",
+      entityId: vaccineRecord.id,
+      petId: vaccineRecord.petId,
+      summary: vaccineRecord.vaccineType.name,
+    });
     res.status(201).json(vaccineRecord);
   } catch (error) {
     console.error(error);
@@ -85,12 +90,7 @@ export const getVaccineRecordsByPet = async (
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -156,7 +156,7 @@ export const getVaccineRecordById = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
       include: {
@@ -197,7 +197,7 @@ export const updateVaccineRecord = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -251,6 +251,14 @@ export const updateVaccineRecord = async (req: AuthRequest, res: Response) => {
       });
     }
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "VaccineRecord",
+      entityId: updatedVaccineRecord.id,
+      petId: updatedVaccineRecord.petId,
+      summary: existingRecord.administeredBy ?? "",
+    });
     res.json(updatedVaccineRecord);
   } catch (error) {
     res.status(500).json({ message: "Error updating vaccine record" });
@@ -271,7 +279,7 @@ export const deleteVaccineRecord = async (req: AuthRequest, res: Response) => {
       where: {
         id,
         pet: {
-          userId,
+          userId: { in: await accessibleOwnerIds(userId) },
         },
       },
     });
@@ -280,6 +288,14 @@ export const deleteVaccineRecord = async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ message: "Vaccine record not found" });
     }
 
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "VaccineRecord",
+      entityId: id,
+      petId: existingRecord.petId,
+      summary: existingRecord.administeredBy ?? "",
+    });
     await prisma.vaccineRecord.delete({
       where: { id },
     });

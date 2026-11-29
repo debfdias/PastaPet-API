@@ -2,6 +2,8 @@ import { Router, Request } from "express";
 import { prisma } from "../lib/prisma";
 import { NoteSeverity } from "../generated/prisma/client";
 import { authenticateToken } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 interface AuthenticatedRequest extends Request {
   user?: {
@@ -22,12 +24,7 @@ router.post("/", authenticateToken, async (req: AuthenticatedRequest, res) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -45,6 +42,14 @@ router.post("/", authenticateToken, async (req: AuthenticatedRequest, res) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Note",
+      entityId: note.id,
+      petId: note.petId,
+      summary: note.title,
+    });
     res.status(201).json(note);
   } catch (error) {
     res.status(400).json({ error: "Failed to create note" });
@@ -65,12 +70,7 @@ router.get(
       }
 
       // Verify that the pet belongs to the user
-      const pet = await prisma.pet.findFirst({
-        where: {
-          id: petId,
-          userId,
-        },
-      });
+      const pet = await getAccessiblePet(userId, petId);
 
       if (!pet) {
         return res
@@ -110,9 +110,7 @@ router.get(
       const note = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 
@@ -145,9 +143,7 @@ router.put(
       const existingNote = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 
@@ -164,6 +160,14 @@ router.put(
         },
       });
 
+      await recordAudit({
+        actorId: userId,
+        action: "UPDATE",
+        entityType: "Note",
+        entityId: updatedNote.id,
+        petId: updatedNote.petId,
+        summary: updatedNote.title,
+      });
       res.json(updatedNote);
     } catch (error) {
       res.status(400).json({ error: "Failed to update note" });
@@ -188,9 +192,7 @@ router.delete(
       const existingNote = await prisma.note.findFirst({
         where: {
           id,
-          author: {
-            id: userId,
-          },
+          pet: { userId: { in: await accessibleOwnerIds(userId) } },
         },
       });
 
@@ -202,6 +204,14 @@ router.delete(
         where: { id },
       });
 
+      await recordAudit({
+        actorId: userId,
+        action: "DELETE",
+        entityType: "Note",
+        entityId: id,
+        petId: existingNote.petId,
+        summary: existingNote.title,
+      });
       res.status(204).send();
     } catch (error) {
       res.status(400).json({ error: "Failed to delete note" });

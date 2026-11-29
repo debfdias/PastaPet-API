@@ -82,3 +82,13 @@ export type WeightEntry = Prisma.WeightEntryModel
  * 
  */
 export type ReportShare = Prisma.ReportShareModel
+/**
+ * Model Collaborator
+ * 
+ */
+export type Collaborator = Prisma.CollaboratorModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel

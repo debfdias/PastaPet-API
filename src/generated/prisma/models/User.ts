@@ -243,6 +243,9 @@ export type UserWhereInput = {
   events?: Prisma.EventListRelationFilter
   reminders?: Prisma.ReminderListRelationFilter
   symptoms?: Prisma.SymptomListRelationFilter
+  collaboratorsOwned?: Prisma.CollaboratorListRelationFilter
+  collaborations?: Prisma.CollaboratorListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -263,6 +266,9 @@ export type UserOrderByWithRelationInput = {
   events?: Prisma.EventOrderByRelationAggregateInput
   reminders?: Prisma.ReminderOrderByRelationAggregateInput
   symptoms?: Prisma.SymptomOrderByRelationAggregateInput
+  collaboratorsOwned?: Prisma.CollaboratorOrderByRelationAggregateInput
+  collaborations?: Prisma.CollaboratorOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +292,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   events?: Prisma.EventListRelationFilter
   reminders?: Prisma.ReminderListRelationFilter
   symptoms?: Prisma.SymptomListRelationFilter
+  collaboratorsOwned?: Prisma.CollaboratorListRelationFilter
+  collaborations?: Prisma.CollaboratorListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }, "id" | "email" | "verificationToken">
 
 export type UserOrderByWithAggregationInput = {
@@ -342,6 +351,9 @@ export type UserCreateInput = {
   events?: Prisma.EventCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -362,6 +374,9 @@ export type UserUncheckedCreateInput = {
   events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -382,6 +397,9 @@ export type UserUpdateInput = {
   events?: Prisma.EventUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -402,6 +420,9 @@ export type UserUncheckedUpdateInput = {
   events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -499,6 +520,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -589,6 +615,50 @@ export type UserUpdateOneRequiredWithoutSymptomsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSymptomsInput, Prisma.UserUpdateWithoutSymptomsInput>, Prisma.UserUncheckedUpdateWithoutSymptomsInput>
 }
 
+export type UserCreateNestedOneWithoutCollaboratorsOwnedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedCreateWithoutCollaboratorsOwnedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollaboratorsOwnedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCollaborationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollaborationsInput, Prisma.UserUncheckedCreateWithoutCollaborationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollaborationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCollaboratorsOwnedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedCreateWithoutCollaboratorsOwnedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollaboratorsOwnedInput
+  upsert?: Prisma.UserUpsertWithoutCollaboratorsOwnedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCollaboratorsOwnedInput, Prisma.UserUpdateWithoutCollaboratorsOwnedInput>, Prisma.UserUncheckedUpdateWithoutCollaboratorsOwnedInput>
+}
+
+export type UserUpdateOneWithoutCollaborationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollaborationsInput, Prisma.UserUncheckedCreateWithoutCollaborationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollaborationsInput
+  upsert?: Prisma.UserUpsertWithoutCollaborationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCollaborationsInput, Prisma.UserUpdateWithoutCollaborationsInput>, Prisma.UserUncheckedUpdateWithoutCollaborationsInput>
+}
+
+export type UserCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
 export type UserCreateWithoutPetsInput = {
   id?: string
   fullName: string
@@ -606,6 +676,9 @@ export type UserCreateWithoutPetsInput = {
   events?: Prisma.EventCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPetsInput = {
@@ -625,6 +698,9 @@ export type UserUncheckedCreateWithoutPetsInput = {
   events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPetsInput = {
@@ -660,6 +736,9 @@ export type UserUpdateWithoutPetsInput = {
   events?: Prisma.EventUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPetsInput = {
@@ -679,6 +758,9 @@ export type UserUncheckedUpdateWithoutPetsInput = {
   events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutNotesInput = {
@@ -698,6 +780,9 @@ export type UserCreateWithoutNotesInput = {
   events?: Prisma.EventCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutNotesInput = {
@@ -717,6 +802,9 @@ export type UserUncheckedCreateWithoutNotesInput = {
   events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutNotesInput = {
@@ -752,6 +840,9 @@ export type UserUpdateWithoutNotesInput = {
   events?: Prisma.EventUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotesInput = {
@@ -771,6 +862,9 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutEventsInput = {
@@ -790,6 +884,9 @@ export type UserCreateWithoutEventsInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutEventsInput = {
@@ -809,6 +906,9 @@ export type UserUncheckedCreateWithoutEventsInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutEventsInput = {
@@ -844,6 +944,9 @@ export type UserUpdateWithoutEventsInput = {
   notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEventsInput = {
@@ -863,6 +966,9 @@ export type UserUncheckedUpdateWithoutEventsInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutRemindersInput = {
@@ -882,6 +988,9 @@ export type UserCreateWithoutRemindersInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
   events?: Prisma.EventCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutRemindersInput = {
@@ -901,6 +1010,9 @@ export type UserUncheckedCreateWithoutRemindersInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
   events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
   symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutRemindersInput = {
@@ -936,6 +1048,9 @@ export type UserUpdateWithoutRemindersInput = {
   notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
   events?: Prisma.EventUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemindersInput = {
@@ -955,6 +1070,9 @@ export type UserUncheckedUpdateWithoutRemindersInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
   events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
   symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSymptomsInput = {
@@ -974,6 +1092,9 @@ export type UserCreateWithoutSymptomsInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
   events?: Prisma.EventCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSymptomsInput = {
@@ -993,6 +1114,9 @@ export type UserUncheckedCreateWithoutSymptomsInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
   events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSymptomsInput = {
@@ -1028,6 +1152,9 @@ export type UserUpdateWithoutSymptomsInput = {
   notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
   events?: Prisma.EventUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSymptomsInput = {
@@ -1047,6 +1174,321 @@ export type UserUncheckedUpdateWithoutSymptomsInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
   events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutCollaboratorsOwnedInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutCollaboratorsOwnedInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutCollaboratorsOwnedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedCreateWithoutCollaboratorsOwnedInput>
+}
+
+export type UserCreateWithoutCollaborationsInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutCollaborationsInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutCollaborationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollaborationsInput, Prisma.UserUncheckedCreateWithoutCollaborationsInput>
+}
+
+export type UserUpsertWithoutCollaboratorsOwnedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedUpdateWithoutCollaboratorsOwnedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedCreateWithoutCollaboratorsOwnedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCollaboratorsOwnedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCollaboratorsOwnedInput, Prisma.UserUncheckedUpdateWithoutCollaboratorsOwnedInput>
+}
+
+export type UserUpdateWithoutCollaboratorsOwnedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCollaboratorsOwnedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutCollaborationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCollaborationsInput, Prisma.UserUncheckedUpdateWithoutCollaborationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollaborationsInput, Prisma.UserUncheckedCreateWithoutCollaborationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCollaborationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCollaborationsInput, Prisma.UserUncheckedUpdateWithoutCollaborationsInput>
+}
+
+export type UserUpdateWithoutCollaborationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCollaborationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutAuditLogsInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorCreateNestedManyWithoutMemberInput
+}
+
+export type UserUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  fullName: string
+  email: string
+  password: string
+  isVerified?: boolean
+  verificationToken?: string | null
+  verificationTokenExpires?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpires?: Date | string | null
+  passwordResetTokenUsed?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  symptoms?: Prisma.SymptomUncheckedCreateNestedManyWithoutUserInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutOwnerInput
+  collaborations?: Prisma.CollaboratorUncheckedCreateNestedManyWithoutMemberInput
+}
+
+export type UserCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type UserUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type UserUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUpdateManyWithoutMemberNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetTokenUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  symptoms?: Prisma.SymptomUncheckedUpdateManyWithoutUserNestedInput
+  collaboratorsOwned?: Prisma.CollaboratorUncheckedUpdateManyWithoutOwnerNestedInput
+  collaborations?: Prisma.CollaboratorUncheckedUpdateManyWithoutMemberNestedInput
 }
 
 
@@ -1060,6 +1502,9 @@ export type UserCountOutputType = {
   events: number
   reminders: number
   symptoms: number
+  collaboratorsOwned: number
+  collaborations: number
+  auditLogs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1068,6 +1513,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   events?: boolean | UserCountOutputTypeCountEventsArgs
   reminders?: boolean | UserCountOutputTypeCountRemindersArgs
   symptoms?: boolean | UserCountOutputTypeCountSymptomsArgs
+  collaboratorsOwned?: boolean | UserCountOutputTypeCountCollaboratorsOwnedArgs
+  collaborations?: boolean | UserCountOutputTypeCountCollaborationsArgs
+  auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
 }
 
 /**
@@ -1115,6 +1563,27 @@ export type UserCountOutputTypeCountSymptomsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SymptomWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCollaboratorsOwnedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollaboratorWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCollaborationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollaboratorWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1134,6 +1603,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   events?: boolean | Prisma.User$eventsArgs<ExtArgs>
   reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   symptoms?: boolean | Prisma.User$symptomsArgs<ExtArgs>
+  collaboratorsOwned?: boolean | Prisma.User$collaboratorsOwnedArgs<ExtArgs>
+  collaborations?: boolean | Prisma.User$collaborationsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1189,6 +1661,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   events?: boolean | Prisma.User$eventsArgs<ExtArgs>
   reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   symptoms?: boolean | Prisma.User$symptomsArgs<ExtArgs>
+  collaboratorsOwned?: boolean | Prisma.User$collaboratorsOwnedArgs<ExtArgs>
+  collaborations?: boolean | Prisma.User$collaborationsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1202,6 +1677,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     events: Prisma.$EventPayload<ExtArgs>[]
     reminders: Prisma.$ReminderPayload<ExtArgs>[]
     symptoms: Prisma.$SymptomPayload<ExtArgs>[]
+    collaboratorsOwned: Prisma.$CollaboratorPayload<ExtArgs>[]
+    collaborations: Prisma.$CollaboratorPayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1615,6 +2093,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   events<T extends Prisma.User$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reminders<T extends Prisma.User$remindersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$remindersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   symptoms<T extends Prisma.User$symptomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$symptomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  collaboratorsOwned<T extends Prisma.User$collaboratorsOwnedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collaboratorsOwnedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollaboratorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  collaborations<T extends Prisma.User$collaborationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collaborationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollaboratorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2166,6 +2647,78 @@ export type User$symptomsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SymptomScalarFieldEnum | Prisma.SymptomScalarFieldEnum[]
+}
+
+/**
+ * User.collaboratorsOwned
+ */
+export type User$collaboratorsOwnedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Collaborator
+   */
+  select?: Prisma.CollaboratorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Collaborator
+   */
+  omit?: Prisma.CollaboratorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollaboratorInclude<ExtArgs> | null
+  where?: Prisma.CollaboratorWhereInput
+  orderBy?: Prisma.CollaboratorOrderByWithRelationInput | Prisma.CollaboratorOrderByWithRelationInput[]
+  cursor?: Prisma.CollaboratorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollaboratorScalarFieldEnum | Prisma.CollaboratorScalarFieldEnum[]
+}
+
+/**
+ * User.collaborations
+ */
+export type User$collaborationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Collaborator
+   */
+  select?: Prisma.CollaboratorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Collaborator
+   */
+  omit?: Prisma.CollaboratorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollaboratorInclude<ExtArgs> | null
+  where?: Prisma.CollaboratorWhereInput
+  orderBy?: Prisma.CollaboratorOrderByWithRelationInput | Prisma.CollaboratorOrderByWithRelationInput[]
+  cursor?: Prisma.CollaboratorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollaboratorScalarFieldEnum | Prisma.CollaboratorScalarFieldEnum[]
+}
+
+/**
+ * User.auditLogs
+ */
+export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
 }
 
 /**

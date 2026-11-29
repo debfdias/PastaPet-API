@@ -1,6 +1,8 @@
 import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 const SYMPTOM_TYPES = [
   "VOMITING",
@@ -29,7 +31,7 @@ export const createSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -47,6 +49,14 @@ export const createSymptom = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Symptom",
+      entityId: symptom.id,
+      petId: symptom.petId,
+      summary: symptom.type,
+    });
     res.status(201).json(symptom);
   } catch (error) {
     console.error(error);
@@ -63,7 +73,7 @@ export const getSymptomsByPet = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({ where: { id: petId, userId } });
+    const pet = await getAccessiblePet(userId, petId);
     if (!pet) {
       return res
         .status(404)
@@ -110,7 +120,7 @@ export const updateSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     const existing = await prisma.symptom.findFirst({
-      where: { id, pet: { userId } },
+      where: { id, pet: { userId: { in: await accessibleOwnerIds(userId) } } },
     });
     if (!existing) {
       return res.status(404).json({ message: "Symptom not found" });
@@ -129,6 +139,14 @@ export const updateSymptom = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Symptom",
+      entityId: updated.id,
+      petId: updated.petId,
+      summary: updated.type,
+    });
     res.json(updated);
   } catch (error) {
     res.status(500).json({ message: "Error updating symptom" });
@@ -145,13 +163,21 @@ export const deleteSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     const existing = await prisma.symptom.findFirst({
-      where: { id, pet: { userId } },
+      where: { id, pet: { userId: { in: await accessibleOwnerIds(userId) } } },
     });
     if (!existing) {
       return res.status(404).json({ message: "Symptom not found" });
     }
 
     await prisma.symptom.delete({ where: { id } });
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Symptom",
+      entityId: id,
+      petId: existing.petId,
+      summary: existing.type,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting symptom" });

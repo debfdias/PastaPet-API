@@ -10,7 +10,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   // Clean up all data after tests
-  const tables = ["Pet", "User"];
+  const tables = ["AuditLog", "Collaborator", "Pet", "User"];
   for (const table of tables) {
     await prisma.$executeRawUnsafe(`TRUNCATE TABLE "${table}" CASCADE;`);
   }
@@ -20,7 +20,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   // Clean up the test database before each test
-  const tables = ["Pet", "User"];
+  const tables = ["AuditLog", "Collaborator", "Pet", "User"];
   for (const table of tables) {
     await prisma.$executeRawUnsafe(`TRUNCATE TABLE "${table}" CASCADE;`);
   }

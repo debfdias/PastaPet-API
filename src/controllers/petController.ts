@@ -2,6 +2,8 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { PetType, PetGender, FivFelvStatus } from "../generated/prisma/client";
 import { AuthRequest } from "../middleware/auth";
+import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createPet = async (req: AuthRequest, res: Response) => {
@@ -54,6 +56,14 @@ export const createPet = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Pet",
+      entityId: pet.id,
+      petId: pet.id,
+      summary: pet.name,
+    });
     res.status(201).json(pet);
   } catch (error) {
     console.log(error);
@@ -71,10 +81,11 @@ export const getPets = async (req: AuthRequest, res: Response) => {
     }
 
     const now = new Date();
+    const ownerIds = await accessibleOwnerIds(userId);
 
     const pets = await prisma.pet.findMany({
       where: {
-        userId,
+        userId: { in: ownerIds },
         active: true,
         ...(type ? { type: type as PetType } : {}),
         ...(name
@@ -113,12 +124,7 @@ export const getPetById = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, id);
 
     if (!pet) {
       return res.status(404).json({ message: "Pet not found" });
@@ -154,13 +160,8 @@ export const updatePet = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    // First check if the pet exists and belongs to the user
-    const existingPet = await prisma.pet.findFirst({
-      where: {
-        id,
-        userId,
-      },
-    });
+    // Owner or accepted collaborator may edit
+    const existingPet = await getAccessiblePet(userId, id);
 
     if (!existingPet) {
       return res.status(404).json({ message: "Pet not found" });
@@ -191,6 +192,14 @@ export const updatePet = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Pet",
+      entityId: updatedPet.id,
+      petId: updatedPet.id,
+      summary: updatedPet.name,
+    });
     res.json(updatedPet);
   } catch (error) {
     console.log(error);
@@ -207,9 +216,11 @@ export const getInactivePets = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
+    const ownerIds = await accessibleOwnerIds(userId);
+
     const pets = await prisma.pet.findMany({
       where: {
-        userId,
+        userId: { in: ownerIds },
         active: false,
         ...(type ? { type: type as PetType } : {}),
         ...(name
@@ -238,13 +249,8 @@ export const deletePet = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "User not authenticated" });
     }
 
-    // First check if the pet exists and belongs to the user
-    const existingPet = await prisma.pet.findFirst({
-      where: {
-        id,
-        userId,
-      },
-    });
+    // Owner or accepted collaborator may delete
+    const existingPet = await getAccessiblePet(userId, id);
 
     if (!existingPet) {
       return res.status(404).json({ message: "Pet not found" });
@@ -254,6 +260,14 @@ export const deletePet = async (req: AuthRequest, res: Response) => {
       where: { id },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Pet",
+      entityId: id,
+      petId: null,
+      summary: existingPet.name,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting pet" });

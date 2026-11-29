@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { NoteSeverity, ReminderType } from "../generated/prisma/client";
 import { AuthRequest } from "../middleware/auth";
+import { getAccessiblePet } from "../lib/access";
 
 
 export const createReminder = async (req: AuthRequest, res: Response) => {
@@ -25,12 +26,7 @@ export const createReminder = async (req: AuthRequest, res: Response) => {
 
     // Verify pet belongs to user if petId is provided
     if (petId) {
-      const pet = await prisma.pet.findFirst({
-        where: {
-          id: petId,
-          userId,
-        },
-      });
+      const pet = await getAccessiblePet(userId, petId);
 
       if (!pet) {
         return res
@@ -153,12 +149,7 @@ export const getRemindersByPet = async (req: AuthRequest, res: Response) => {
     }
 
     // Verify that the pet belongs to the user
-    const pet = await prisma.pet.findFirst({
-      where: {
-        id: petId,
-        userId,
-      },
-    });
+    const pet = await getAccessiblePet(userId, petId);
 
     if (!pet) {
       return res
@@ -286,12 +277,7 @@ export const updateReminder = async (req: AuthRequest, res: Response) => {
 
     // Verify pet belongs to user if petId is provided and changed
     if (petId && petId !== existingReminder.petId) {
-      const pet = await prisma.pet.findFirst({
-        where: {
-          id: petId,
-          userId,
-        },
-      });
+      const pet = await getAccessiblePet(userId, petId);
 
       if (!pet) {
         return res

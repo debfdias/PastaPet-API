@@ -70,3 +70,23 @@ export const SymptomType = {
 } as const
 
 export type SymptomType = (typeof SymptomType)[keyof typeof SymptomType]
+
+
+export const CollaboratorStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED'
+} as const
+
+export type CollaboratorStatus = (typeof CollaboratorStatus)[keyof typeof CollaboratorStatus]
+
+
+export const AuditAction = {
+  CREATE: 'CREATE',
+  UPDATE: 'UPDATE',
+  DELETE: 'DELETE',
+  INVITE: 'INVITE',
+  REVOKE: 'REVOKE',
+  ACCEPT: 'ACCEPT'
+} as const
+
+export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
