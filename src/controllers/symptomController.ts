@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 const SYMPTOM_TYPES = [
   "VOMITING",
@@ -48,6 +49,14 @@ export const createSymptom = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Symptom",
+      entityId: symptom.id,
+      petId: symptom.petId,
+      summary: symptom.type,
+    });
     res.status(201).json(symptom);
   } catch (error) {
     console.error(error);
@@ -130,6 +139,14 @@ export const updateSymptom = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Symptom",
+      entityId: updated.id,
+      petId: updated.petId,
+      summary: updated.type,
+    });
     res.json(updated);
   } catch (error) {
     res.status(500).json({ message: "Error updating symptom" });
@@ -153,6 +170,14 @@ export const deleteSymptom = async (req: AuthRequest, res: Response) => {
     }
 
     await prisma.symptom.delete({ where: { id } });
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Symptom",
+      entityId: id,
+      petId: existing.petId,
+      summary: existing.type,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting symptom" });

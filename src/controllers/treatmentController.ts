@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 import {
   createTreatmentReminders,
   createMedicationReminders,
@@ -117,6 +118,14 @@ export const createTreatment = async (req: AuthRequest, res: Response) => {
       );
     }
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Treatment",
+      entityId: treatment.id,
+      petId: treatment.petId,
+      summary: treatment.cause,
+    });
     res.status(201).json(treatment);
   } catch (error) {
     console.error(error);
@@ -341,6 +350,14 @@ export const updateTreatment = async (req: AuthRequest, res: Response) => {
       );
     }
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Treatment",
+      entityId: updatedTreatment.id,
+      petId: updatedTreatment.petId,
+      summary: updatedTreatment.cause,
+    });
     res.json(updatedTreatment);
   } catch (error) {
     res.status(500).json({ message: "Error updating treatment record" });
@@ -388,6 +405,14 @@ export const deleteTreatment = async (req: AuthRequest, res: Response) => {
       where: { id },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Treatment",
+      entityId: id,
+      petId: existingTreatment.petId,
+      summary: existingTreatment.cause,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting treatment record" });

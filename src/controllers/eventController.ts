@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createEvent = async (req: AuthRequest, res: Response) => {
@@ -32,6 +33,14 @@ export const createEvent = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Event",
+      entityId: event.id,
+      petId: event.petId,
+      summary: event.title,
+    });
     res.status(201).json(event);
   } catch (error) {
     res.status(500).json({ message: "Error creating event" });
@@ -207,6 +216,14 @@ export const updateEvent = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Event",
+      entityId: updatedEvent.id,
+      petId: updatedEvent.petId,
+      summary: updatedEvent.title,
+    });
     res.json(updatedEvent);
   } catch (error) {
     res.status(500).json({ message: "Error updating event" });

@@ -3,6 +3,7 @@ import { prisma } from "../lib/prisma";
 import { NoteSeverity } from "../generated/prisma/client";
 import { authenticateToken } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 interface AuthenticatedRequest extends Request {
   user?: {
@@ -41,6 +42,14 @@ router.post("/", authenticateToken, async (req: AuthenticatedRequest, res) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Note",
+      entityId: note.id,
+      petId: note.petId,
+      summary: note.title,
+    });
     res.status(201).json(note);
   } catch (error) {
     res.status(400).json({ error: "Failed to create note" });
@@ -151,6 +160,14 @@ router.put(
         },
       });
 
+      await recordAudit({
+        actorId: userId,
+        action: "UPDATE",
+        entityType: "Note",
+        entityId: updatedNote.id,
+        petId: updatedNote.petId,
+        summary: updatedNote.title,
+      });
       res.json(updatedNote);
     } catch (error) {
       res.status(400).json({ error: "Failed to update note" });
@@ -187,6 +204,14 @@ router.delete(
         where: { id },
       });
 
+      await recordAudit({
+        actorId: userId,
+        action: "DELETE",
+        entityType: "Note",
+        entityId: id,
+        petId: existingNote.petId,
+        summary: existingNote.title,
+      });
       res.status(204).send();
     } catch (error) {
       res.status(400).json({ error: "Failed to delete note" });

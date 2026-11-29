@@ -3,6 +3,7 @@ import { prisma } from "../lib/prisma";
 import { PetType, PetGender, FivFelvStatus } from "../generated/prisma/client";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createPet = async (req: AuthRequest, res: Response) => {
@@ -55,6 +56,14 @@ export const createPet = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Pet",
+      entityId: pet.id,
+      petId: pet.id,
+      summary: pet.name,
+    });
     res.status(201).json(pet);
   } catch (error) {
     console.log(error);
@@ -183,6 +192,14 @@ export const updatePet = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Pet",
+      entityId: updatedPet.id,
+      petId: updatedPet.id,
+      summary: updatedPet.name,
+    });
     res.json(updatedPet);
   } catch (error) {
     console.log(error);
@@ -243,6 +260,14 @@ export const deletePet = async (req: AuthRequest, res: Response) => {
       where: { id },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Pet",
+      entityId: id,
+      petId: null,
+      summary: existingPet.name,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting pet" });

@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 
 export const createExam = async (req: AuthRequest, res: Response) => {
@@ -42,6 +43,14 @@ export const createExam = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "Exam",
+      entityId: exam.id,
+      petId: exam.petId,
+      summary: exam.title,
+    });
     res.status(201).json(exam);
   } catch (error) {
     console.error(error);
@@ -174,6 +183,14 @@ export const updateExam = async (req: AuthRequest, res: Response) => {
       },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "UPDATE",
+      entityType: "Exam",
+      entityId: updatedExam.id,
+      petId: updatedExam.petId,
+      summary: updatedExam.title,
+    });
     res.json(updatedExam);
   } catch (error) {
     res.status(500).json({ message: "Error updating exam record" });
@@ -207,6 +224,14 @@ export const deleteExam = async (req: AuthRequest, res: Response) => {
       where: { id },
     });
 
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "Exam",
+      entityId: id,
+      petId: existingExam.petId,
+      summary: existingExam.title,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting exam record" });

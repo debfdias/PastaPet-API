@@ -2,6 +2,7 @@ import { Response } from "express";
 import { prisma } from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth";
 import { accessibleOwnerIds, getAccessiblePet } from "../lib/access";
+import { recordAudit } from "../lib/audit";
 
 export const createWeightEntry = async (req: AuthRequest, res: Response) => {
   try {
@@ -39,6 +40,14 @@ export const createWeightEntry = async (req: AuthRequest, res: Response) => {
       }),
     ]);
 
+    await recordAudit({
+      actorId: userId,
+      action: "CREATE",
+      entityType: "WeightEntry",
+      entityId: entry.id,
+      petId: entry.petId,
+      summary: `${entry.weight} kg`,
+    });
     res.status(201).json(entry);
   } catch (error) {
     console.error(error);
@@ -90,6 +99,14 @@ export const deleteWeightEntry = async (req: AuthRequest, res: Response) => {
     }
 
     await prisma.weightEntry.delete({ where: { id } });
+    await recordAudit({
+      actorId: userId,
+      action: "DELETE",
+      entityType: "WeightEntry",
+      entityId: id,
+      petId: existing.petId,
+      summary: `${existing.weight} kg`,
+    });
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ message: "Error deleting weight entry" });
